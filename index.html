@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kicks - Shoes for the pavement, the court, and everywhere between</title>
+<meta name="description" content="Kicks is a sneaker shop for running, basketball, and everyday lifestyle shoes." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kicks-style.css" />
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Fall Drop Vol. 04</p>
+        <h1>Built for the ground you cover.</h1>
+        <p>From marathon pavement to the hardwood, Kicks stocks shoes tested for the mile they're actually made for not just the shelf.</p>
+        <div class="hero__actions">
+          <a href="shop.html" class="btn btn--signal">Shop All Shoes</a>
+          <a href="shop.html?tag=New%20Drop" class="btn btn--outline">See New Drops</a>
+        </div>
+      </div>
+      <div class="hero__img">
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=1200&q=80" alt="Northline Air Ridge 90 sneaker on concrete" />
+        <div class="hero__tag">SKU-VERIFIED · EST. LAGOS</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="cat-strip" aria-label="Shop by category">
+    <a href="shop.html?category=running" class="cat-tile">
+      <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800&q=80" alt="Runner tying laces on a road-running shoe" loading="lazy" />
+      <span class="cat-tile__label"><span class="cat-strip__num">01</span><h3>Running</h3></span>
+    </a>
+    <a href="shop.html?category=basketball" class="cat-tile">
+      <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=800&q=80" alt="Basketball shoe on hardwood court" loading="lazy" />
+      <span class="cat-tile__label"><span class="cat-strip__num">02</span><h3>Basketball</h3></span>
+    </a>
+    <a href="shop.html?category=lifestyle" class="cat-tile">
+      <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=800&q=80" alt="Lifestyle low-top sneaker on pavement" loading="lazy" />
+      <span class="cat-tile__label"><span class="cat-strip__num">03</span><h3>Lifestyle</h3></span>
+    </a>
+    <a href="shop.html?category=outdoor" class="cat-tile">
+      <img src="https://images.unsplash.com/photo-1520256862855-398228c41684?w=800&q=80" alt="Trail shoe on rocky terrain" loading="lazy" />
+      <span class="cat-tile__label"><span class="cat-strip__num">04</span><h3>Outdoor</h3></span>
+    </a>
+  </nav>
+
+  <section class="section container">
+    <div class="section__head">
+      <h2>New Drops</h2>
+      <a href="shop.html?tag=New%20Drop" class="section__link">View all →</a>
+    </div>
+    <div class="product-grid" id="newDropsGrid"></div>
+  </section>
+
+  <section class="feature-banner">
+    <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=1600&q=80" alt="Close-up of a basketball sneaker on a gym floor" loading="lazy" />
+    <div class="feature-banner__copy container">
+      <span class="eyebrow">Fieldhouse × Kicks</span>
+      <h2>Court-tested. Street-approved.</h2>
+      <p>The Highpost 88 brings retro high-top styling back with modern cushioning underfoot — built for the hardwood, worn everywhere else.</p>
+      <a href="product.html?id=kx-007" class="btn btn--signal">Shop the Highpost 88</a>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section__head">
+      <h2>Best Sellers</h2>
+      <a href="shop.html" class="section__link">View all →</a>
+    </div>
+    <div class="product-grid" id="bestSellersGrid"></div>
+  </section>
+
+  <section class="section container">
+    <div class="section__head">
+      <h2>Shop the Feed</h2>
+      <a href="shop.html" class="section__link">Shop all →</a>
+    </div>
+  </section>
+  <div class="gallery-grid" id="galleryGrid"></div>
+
+  <section class="section container">
+    <div class="section__head">
+      <h2>What Runners Are Saying</h2>
+    </div>
+    <div class="testimonial-strip">
+      <div class="testimonial-card">
+        <span class="testimonial-card__stars">★★★★★</span>
+        <p class="testimonial-card__quote">The Air Ridge 90 held up through an entire half-marathon training block without breaking down. My go-to daily trainer now.</p>
+        <div class="testimonial-card__person">
+          <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=200&q=80" alt="Portrait of Kicks customer Tomi A." loading="lazy" />
+          <div>
+            <p class="testimonial-card__name">Tomi A.</p>
+            <p class="testimonial-card__meta">Verified Buyer · Air Ridge 90</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="testimonial-card__stars">★★★★★</span>
+        <p class="testimonial-card__quote">Highpost 88 fits true to size and the ankle support is real. Been wearing them on and off the court for months.</p>
+        <div class="testimonial-card__person">
+          <img src="https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?w=200&q=80" alt="Portrait of Kicks customer Daniel O." loading="lazy" />
+          <div>
+            <p class="testimonial-card__name">Daniel O.</p>
+            <p class="testimonial-card__meta">Verified Buyer · Highpost 88</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="testimonial-card__stars">★★★★★</span>
+        <p class="testimonial-card__quote">Ordered the Strand Low for everyday wear the leather broke in fast and looks better a month in than day one.</p>
+        <div class="testimonial-card__person">
+          <img src="https://images.unsplash.com/photo-1592621385612-4d7129426394?w=200&q=80" alt="Portrait of Kicks customer Ada N." loading="lazy" />
+          <div>
+            <p class="testimonial-card__name">Ada N.</p>
+            <p class="testimonial-card__meta">Verified Buyer · Strand Low</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="kicks-data.js"></script>
+<script src="kicks-cart.js"></script>
+<script src="kicks-components.js"></script>
+<script>
+  renderHeader();
+  renderFooter();
+
+  const newDrops = PRODUCTS.filter(p => p.tag === "New Drop");
+  document.getElementById("newDropsGrid").innerHTML = newDrops.map(productCardHTML).join("");
+
+  const bestSellers = PRODUCTS.slice(2, 6);
+  document.getElementById("bestSellersGrid").innerHTML = bestSellers.map(productCardHTML).join("");
+
+  document.getElementById("galleryGrid").innerHTML = PRODUCTS.map(p => `
+    <a href="product.html?id=${p.id}">
+      <img src="${p.images[0]}" alt="${p.name} by ${p.brand}" loading="lazy" />
+      <span class="gallery-grid__price">${formatPrice(p.price)}</span>
+    </a>
+  `).join("");
+</script>
+</body>
+</html>

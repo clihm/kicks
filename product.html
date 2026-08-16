@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title id="pageTitle">Product - Kicks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kicks-style.css" />
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main id="pdpMain">
+  <!-- injected by script -->
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="kicks-data.js"></script>
+<script src="kicks-cart.js"></script>
+<script src="kicks-components.js"></script>
+<script>
+  renderHeader();
+  renderFooter();
+
+  const params = new URLSearchParams(window.location.search);
+  const product = getProductById(params.get("id")) || PRODUCTS[0];
+  document.getElementById("pageTitle").textContent = `${product.name} — Kicks`;
+
+  let selectedSize = null;
+  let qty = 1;
+  let activeImage = 0;
+
+  function renderPDP() {
+    const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+
+    document.getElementById("pdpMain").innerHTML = `
+      <div class="container pdp">
+        <p class="breadcrumb">
+          <a href="index.html">Home</a> / <a href="shop.html?category=${product.category}">${product.category}</a> / ${product.name}
+        </p>
+
+        <div class="pdp__grid">
+          <div>
+            <div class="pdp__gallery-main">
+              <img id="mainImage" src="${product.images[activeImage]}" alt="${product.name} — view ${activeImage + 1}" />
+            </div>
+            <div class="pdp__thumbs" id="thumbs">
+              ${product.images.map((img, i) => `
+                <button class="${i === activeImage ? 'is-active' : ''}" data-idx="${i}" aria-label="View image ${i + 1}">
+                  <img src="${img}" alt="" />
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="pdp__info">
+            <span class="eyebrow">${product.brand}${product.tag ? " · " + product.tag : ""}</span>
+            <h1>${product.name}</h1>
+            <p class="pdp__colorway">${product.colorway}</p>
+            <p class="pdp__price">${formatPrice(product.price)}</p>
+
+            <div class="pdp__label"><span>Select Size</span><a href="#">Size Guide</a></div>
+            <div class="size-grid" id="sizeGrid">
+              ${product.sizes.map(s => `<button class="size-tag" data-size="${s}">${s}</button>`).join("")}
+            </div>
+
+            <div class="pdp__label"><span>Quantity</span></div>
+            <div class="qty-stepper" id="qtyStepper">
+              <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+              <span id="qtyValue">1</span>
+              <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+
+            <div class="pdp__actions">
+              <button class="btn btn--signal btn--full" id="addToCartBtn">Add to Cart</button>
+              <button class="btn btn--outline" id="wishlistBtn" aria-label="Add to wishlist">${getWishlist().includes(product.id) ? "♥ Saved" : "♡ Save"}</button>
+            </div>
+            <p id="sizeWarning" style="display:none; color:var(--signal-dark); font-size:0.85rem; margin-top:-1rem; margin-bottom:1rem;">Pick a size before adding to cart.</p>
+
+            <div class="pdp__accordion">
+              <details class="accordion-item" open>
+                <summary>Description</summary>
+                <p>${product.description}</p>
+              </details>
+              <details class="accordion-item">
+                <summary>Details</summary>
+                <ul>${product.details.map(d => `<li>${d}</li>`).join("")}</ul>
+              </details>
+              <details class="accordion-item">
+                <summary>Shipping &amp; Returns</summary>
+                <p>Free shipping on orders over $120. Unworn pairs can be returned within 30 days in original packaging.</p>
+              </details>
+              <details class="accordion-item">
+                <summary>SKU</summary>
+                <p style="font-family: var(--font-mono);">${product.sku}</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-lifestyle">
+        ${product.images.map((img, i) => `<img src="${img}" alt="${product.name} — lifestyle shot ${i + 1}" loading="lazy" />`).join("")}
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Sneaker paired with everyday outfit" loading="lazy" />
+      </div>
+
+      ${related.length ? `
+      <div class="related container">
+        <div class="section__head">
+          <h2>You Might Also Like</h2>
+        </div>
+        <div class="product-grid">
+          ${related.map(productCardHTML).join("")}
+        </div>
+      </div>` : ""}
+    `;
+
+    document.querySelectorAll("#thumbs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeImage = Number(btn.dataset.idx);
+        renderPDP();
+      });
+    });
+
+    document.querySelectorAll("#sizeGrid .size-tag").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedSize = Number(btn.dataset.size);
+        document.querySelectorAll("#sizeGrid .size-tag").forEach(b => b.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+        document.getElementById("sizeWarning").style.display = "none";
+      });
+    });
+
+    document.getElementById("qtyMinus").addEventListener("click", () => {
+      qty = Math.max(1, qty - 1);
+      document.getElementById("qtyValue").textContent = qty;
+    });
+    document.getElementById("qtyPlus").addEventListener("click", () => {
+      qty = Math.min(10, qty + 1);
+      document.getElementById("qtyValue").textContent = qty;
+    });
+
+    document.getElementById("addToCartBtn").addEventListener("click", () => {
+      if (!selectedSize) {
+        document.getElementById("sizeWarning").style.display = "block";
+        return;
+      }
+      addToCart(product.id, selectedSize, qty);
+      const btn = document.getElementById("addToCartBtn");
+      const original = btn.textContent;
+      btn.textContent = "Added ✓";
+      setTimeout(() => { btn.textContent = original; }, 1400);
+    });
+
+    document.getElementById("wishlistBtn").addEventListener("click", (e) => {
+      const list = toggleWishlist(product.id);
+      e.currentTarget.innerHTML = list.includes(product.id) ? "♥ Saved" : "♡ Save";
+    });
+  }
+
+  renderPDP();
+</script>
+</body>
+</html>

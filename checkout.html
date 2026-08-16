@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout - Kicks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kicks-style.css" />
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <div class="container" id="checkoutMain">
+    <!-- injected by script -->
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="kicks-data.js"></script>
+<script src="kicks-cart.js"></script>
+<script src="kicks-components.js"></script>
+<script>
+  renderHeader();
+  renderFooter();
+
+  const SHIPPING_OPTIONS = [
+    { id: "standard", label: "Standard (3–5 days)", price: 0 },
+    { id: "express", label: "Express (1–2 days)", price: 14 }
+  ];
+  let selectedShipping = "standard";
+
+  function renderCheckout() {
+    const cart = getCart();
+    const main = document.getElementById("checkoutMain");
+
+    if (!cart.length) {
+      main.innerHTML = `
+        <div class="cart-empty">
+          <h2>Nothing to check out</h2>
+          <p>Your cart is empty — add a pair before you head to checkout.</p>
+          <a href="shop.html" class="btn btn--signal">Shop All Shoes</a>
+        </div>
+      `;
+      return;
+    }
+
+    const subtotal = getCartTotal();
+    const shippingCost = SHIPPING_OPTIONS.find(o => o.id === selectedShipping).price;
+    const finalShipping = subtotal >= 120 && selectedShipping === "standard" ? 0 : shippingCost;
+    const tax = +(subtotal * 0.075).toFixed(2);
+    const total = subtotal + finalShipping + tax;
+
+    main.innerHTML = `
+      <div class="checkout-steps">
+        <span>Cart →</span>
+        <span class="is-current">Checkout</span>
+        <span>→ Confirmation</span>
+      </div>
+
+      <div class="checkout-layout">
+        <div>
+          <form id="checkoutForm">
+            <div class="checkout-section">
+              <h3>Contact &amp; Shipping Address</h3>
+              <div class="form-grid form-grid--2col" style="max-width:none;">
+                <div class="field"><label for="ckFullName">Full Name</label><input type="text" id="ckFullName" value="${USER.name}" required /></div>
+                <div class="field"><label for="ckEmail">Email</label><input type="email" id="ckEmail" value="${USER.email}" required /></div>
+                <div class="field" style="grid-column: 1 / -1;"><label for="ckAddress">Street Address</label><input type="text" id="ckAddress" value="${ADDRESSES[0].line}" required /></div>
+                <div class="field"><label for="ckCity">City</label><input type="text" id="ckCity" value="Lagos" required /></div>
+                <div class="field"><label for="ckPhone">Phone</label><input type="tel" id="ckPhone" value="${ADDRESSES[0].phone}" required /></div>
+              </div>
+            </div>
+
+            <div class="checkout-section">
+              <h3>Shipping Method</h3>
+              ${SHIPPING_OPTIONS.map(o => `
+                <label class="radio-card">
+                  <input type="radio" name="shipping" value="${o.id}" ${o.id === selectedShipping ? "checked" : ""} />
+                  ${o.label}
+                  <span class="radio-card__price">${o.price === 0 ? "Free*" : formatPrice(o.price)}</span>
+                </label>
+              `).join("")}
+              <p style="font-size:0.75rem; color:var(--concrete); font-family:var(--font-mono); margin-top:0.5rem;">*Free standard shipping on orders over $120</p>
+            </div>
+
+            <div class="checkout-section">
+              <h3>Payment</h3>
+              <div class="form-grid" style="max-width:none;">
+                <div class="field"><label for="ckCard">Card Number</label><input type="text" id="ckCard" placeholder="4242 4242 4242 4242" required /></div>
+                <div class="form-grid form-grid--2col" style="max-width:none;">
+                  <div class="field"><label for="ckExpiry">Expiry</label><input type="text" id="ckExpiry" placeholder="MM/YY" required /></div>
+                  <div class="field"><label for="ckCvc">CVC</label><input type="text" id="ckCvc" placeholder="123" required /></div>
+                </div>
+              </div>
+              <p style="font-size:0.75rem; color:var(--concrete); font-family:var(--font-mono); margin-top:0.75rem;">This is a demo checkout — no real payment is processed.</p>
+            </div>
+
+            <button type="submit" class="btn btn--signal btn--full">Place Order — ${formatPrice(total)}</button>
+          </form>
+        </div>
+
+        <aside class="summary-card">
+          <h3>Order Summary</h3>
+          <div class="checkout-summary-items">
+            ${cart.map(item => {
+              const p = getProductById(item.id);
+              if (!p) return "";
+              return `
+                <div class="mini-item">
+                  <img src="${p.images[0]}" alt="${p.name}" />
+                  <div>
+                    <p style="font-weight:600;">${p.name}</p>
+                    <p class="mini-item__meta">Size ${item.size} · Qty ${item.qty}</p>
+                  </div>
+                  <span class="mini-item__price">${formatPrice(p.price * item.qty)}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="summary-row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+          <div class="summary-row"><span>Shipping</span><span>${finalShipping === 0 ? "FREE" : formatPrice(finalShipping)}</span></div>
+          <div class="summary-row"><span>Tax (est.)</span><span>${formatPrice(tax)}</span></div>
+          <div class="summary-row summary-row--total"><span>Total</span><span>${formatPrice(total)}</span></div>
+        </aside>
+      </div>
+    `;
+
+    document.querySelectorAll('input[name="shipping"]').forEach(radio => {
+      radio.addEventListener("change", (e) => {
+        selectedShipping = e.target.value;
+        renderCheckout();
+      });
+    });
+
+    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const orderId = "KX-" + Math.floor(10000 + Math.random() * 89999);
+      localStorage.removeItem(CART_KEY);
+      updateCartBadge();
+      renderConfirmation(orderId, total);
+    });
+  }
+
+  function renderConfirmation(orderId, total) {
+    document.getElementById("checkoutMain").innerHTML = `
+      <div class="order-confirm">
+        <span class="eyebrow">Order Confirmed</span>
+        <h2>You're all set.</h2>
+        <p>Order <strong style="color:var(--ink); font-family:var(--font-mono);">${orderId}</strong> is being processed. A receipt for ${formatPrice(total)} has been sent to your email.</p>
+        <div class="barcode" style="margin-left:auto; margin-right:auto;"></div>
+        <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+          <a href="profile.html" class="btn btn--outline">View Orders</a>
+          <a href="shop.html" class="btn btn--signal">Keep Shopping</a>
+        </div>
+      </div>
+    `;
+  }
+
+  renderCheckout();
+</script>
+</body>
+</html>

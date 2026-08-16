@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shop All Shoes - Kicks</title>
+<meta name="description" content="Browse running, basketball, lifestyle, and outdoor shoes at Kicks." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kicks-style.css" />
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <section class="shop-banner">
+    <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=1600&q=80" alt="Wall of sneakers on display shelving" loading="lazy" />
+    <div class="shop-banner__copy">
+      <span class="eyebrow">The Full Shelf</span>
+      <h1>Shop All Shoes</h1>
+      <p>Running, basketball, lifestyle, and outdoor every pair, one shelf.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="shop-layout">
+      <aside class="filters" id="filters">
+        <div class="filters__group">
+          <h4>Category</h4>
+          <div id="categoryFilters"></div>
+        </div>
+        <div class="filters__group">
+          <h4>Brand</h4>
+          <div id="brandFilters"></div>
+        </div>
+        <div class="filters__group">
+          <h4>Price</h4>
+          <label class="filters__option"><input type="radio" name="price" value="all" checked /> All Prices</label>
+          <label class="filters__option"><input type="radio" name="price" value="0-100" /> Under $100</label>
+          <label class="filters__option"><input type="radio" name="price" value="100-150" /> $100 – $150</label>
+          <label class="filters__option"><input type="radio" name="price" value="150-999" /> $150+</label>
+        </div>
+        <button class="filters__reset" id="resetFilters">Reset all filters</button>
+      </aside>
+
+      <div>
+        <div class="toolbar">
+          <p class="toolbar__count" id="resultCount"></p>
+          <div style="display:flex; gap:0.6rem; align-items:center;">
+            <button class="filters-toggle" id="filtersToggle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Filters
+            </button>
+            <select class="select" id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="shopGrid"></div>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <h3>No shoes match those filters</h3>
+          <p>Try clearing a filter or two - new drops land every Friday.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="kicks-data.js"></script>
+<script src="kicks-cart.js"></script>
+<script src="kicks-components.js"></script>
+<script>
+  renderHeader("shop");
+  renderFooter();
+
+  const params = new URLSearchParams(window.location.search);
+  const state = {
+    categories: params.get("category") ? [params.get("category")] : [],
+    brands: [],
+    price: "all",
+    tag: params.get("tag") || null,
+    query: params.get("q") || "",
+    sort: "featured"
+  };
+
+  const categoryFiltersEl = document.getElementById("categoryFilters");
+  categoryFiltersEl.innerHTML = CATEGORIES.map(c => `
+    <label class="filters__option">
+      <input type="checkbox" value="${c}" data-filter="category" ${state.categories.includes(c) ? "checked" : ""} />
+      ${c.charAt(0).toUpperCase() + c.slice(1)}
+    </label>
+  `).join("");
+
+  const brandFiltersEl = document.getElementById("brandFilters");
+  brandFiltersEl.innerHTML = BRANDS.map(b => `
+    <label class="filters__option">
+      <input type="checkbox" value="${b}" data-filter="brand" />
+      ${b}
+    </label>
+  `).join("");
+
+  function applyFilters() {
+    let results = PRODUCTS.filter(p => {
+      if (state.categories.length && !state.categories.includes(p.category)) return false;
+      if (state.brands.length && !state.brands.includes(p.brand)) return false;
+      if (state.tag && p.tag !== state.tag) return false;
+      if (state.query) {
+        const q = state.query.toLowerCase();
+        const haystack = `${p.name} ${p.brand} ${p.category}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      if (state.price !== "all") {
+        const [min, max] = state.price.split("-").map(Number);
+        if (p.price < min || p.price > max) return false;
+      }
+      return true;
+    });
+
+    switch (state.sort) {
+      case "price-asc": results.sort((a, b) => a.price - b.price); break;
+      case "price-desc": results.sort((a, b) => b.price - a.price); break;
+      case "name-asc": results.sort((a, b) => a.name.localeCompare(b.name)); break;
+    }
+
+    document.getElementById("shopGrid").innerHTML = results.map(productCardHTML).join("");
+    document.getElementById("shopGrid").style.display = results.length ? "grid" : "none";
+    document.getElementById("emptyState").style.display = results.length ? "none" : "block";
+    document.getElementById("resultCount").textContent = `${results.length} shoe${results.length !== 1 ? "s" : ""}`;
+  }
+
+  document.querySelectorAll('[data-filter="category"]').forEach(cb => {
+    cb.addEventListener("change", () => {
+      state.categories = [...document.querySelectorAll('[data-filter="category"]:checked')].map(i => i.value);
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('[data-filter="brand"]').forEach(cb => {
+    cb.addEventListener("change", () => {
+      state.brands = [...document.querySelectorAll('[data-filter="brand"]:checked')].map(i => i.value);
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('input[name="price"]').forEach(radio => {
+    radio.addEventListener("change", (e) => {
+      state.price = e.target.value;
+      applyFilters();
+    });
+  });
+  document.getElementById("sortSelect").addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    applyFilters();
+  });
+  document.getElementById("resetFilters").addEventListener("click", () => {
+    state.categories = []; state.brands = []; state.price = "all"; state.tag = null; state.query = "";
+    document.querySelectorAll('[data-filter]').forEach(i => i.checked = false);
+    document.querySelector('input[name="price"][value="all"]').checked = true;
+    applyFilters();
+  });
+  document.getElementById("filtersToggle").addEventListener("click", () => {
+    document.getElementById("filters").classList.toggle("is-open");
+  });
+
+  applyFilters();
+</script>
+</body>
+</html>
