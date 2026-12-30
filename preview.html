@@ -1,0 +1,400 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kicks preview</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{--ink:#171817;--paper:#f7f6f2;--white:#fff;--muted:#777970;--lime:#d9f04a;--red:#d94b36;--soft:#eeede7;--font-display:'Barlow Condensed',Impact,sans-serif;--font-ui:'Plus Jakarta Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-ui);font-size:14px}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a{cursor:pointer}img{display:block;max-width:100%}.announcement{height:30px;background:var(--ink);color:white;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.site-header{height:78px;padding:0 5.2vw;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:20}.brand{font:44px/.8 var(--font-display);letter-spacing:.015em}.brand span{color:var(--red)}.nav{display:flex;gap:31px;align-items:center}.nav a{font-size:11px;font-weight:600;letter-spacing:.025em}.nav a:hover,.nav a.active{color:var(--red)}.header-actions{display:flex;align-items:center;gap:20px}.icon-link{font-size:11px;font-weight:700}.bag-link{background:var(--ink);color:white;padding:12px 16px;font-size:10px;font-weight:800;letter-spacing:.06em}.bag-link:hover,.btn-dark:hover{background:var(--red)}.menu-toggle{display:none;background:none;border:0;font-size:22px}
+.hero{padding:18px 4.4vw 58px}.hero-panel{min-height:570px;background:#d7d8cc;position:relative;overflow:hidden;display:grid;grid-template-columns:46% 54%;align-items:center}.hero-copy{padding:7vw 0 7vw 7vw;position:relative;z-index:2}.kicker{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.hero h1{font:clamp(78px,10vw,148px)/.82 var(--font-display);letter-spacing:.005em;margin:24px 0 20px;max-width:590px}.hero h1 span{color:var(--red)}.hero-copy p{max-width:330px;font-size:13px;line-height:1.8;color:#50534c}.btn-dark,.btn-light{display:inline-flex;align-items:center;gap:18px;padding:16px 20px;background:var(--ink);color:white;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:0}.btn-light{background:white;color:var(--ink)}.hero-cta{margin-top:26px}.hero-photo{height:100%;min-height:570px;position:relative}.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center}.hero-label{position:absolute;bottom:22px;right:24px;background:var(--lime);padding:10px 14px;font-size:9px;font-weight:800;letter-spacing:.1em}
+.strip{display:flex;gap:28px;white-space:nowrap;overflow:hidden;padding:17px 0;border-block:1px solid #e5e3dc;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.strip span:after{content:'✳';margin-left:28px;color:var(--red)}
+.section{padding:76px 5.2vw}.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.section-kicker{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}.section h2{font:clamp(48px,6vw,78px)/.88 var(--font-display);margin:10px 0 0}.section-link{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid;padding-bottom:7px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.category-card{height:310px;position:relative;overflow:hidden;background:#ddd}.category-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.category-card:hover img{transform:scale(1.04)}.category-card:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#0009)}.category-name{position:absolute;bottom:20px;left:20px;z-index:1;color:white;font:38px/.9 var(--font-display);letter-spacing:.03em}.category-name small{display:block;font:9px var(--font-ui);font-weight:700;letter-spacing:.13em;margin-bottom:9px}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}.product-card{min-width:0;position:relative}.product-image{height:290px;background:#eeede7;position:relative;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .45s}.product-card:hover .product-image img{transform:scale(1.035)}.product-tag{position:absolute;top:13px;left:13px;background:var(--lime);padding:7px 9px;font-size:8px;font-weight:800;letter-spacing:.08em}.quick-add{position:absolute;bottom:12px;left:12px;right:12px;background:white;border:0;padding:12px;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:0;transform:translateY(5px);transition:.2s}.product-card:hover .quick-add{opacity:1;transform:none}.product-info{display:flex;justify-content:space-between;gap:8px;padding-top:12px}.product-info h3{font-size:12px;font-weight:600;margin:0}.product-info p{font-size:10px;color:var(--muted);margin:5px 0 0}.price{font-size:11px;font-weight:600;white-space:nowrap}
+.campaign{margin:0 5.2vw 70px;display:grid;grid-template-columns:1.05fr .95fr;min-height:410px;background:#e5e4dc}.campaign-photo img{width:100%;height:100%;object-fit:cover}.campaign-copy{padding:60px;display:flex;flex-direction:column;justify-content:center}.campaign-copy h2{font:clamp(55px,6vw,82px)/.86 var(--font-display);margin:16px 0}.campaign-copy p{font-size:12px;line-height:1.8;color:#62645e;max-width:350px}
+.feed-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:14px}.feed-item{height:290px;overflow:hidden}.feed-item img{height:100%;width:100%;object-fit:cover;transition:transform .4s}.feed-item:hover img{transform:scale(1.04)}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:42px}.quote-card{padding:5px 0}.stars{color:#d44c36;letter-spacing:.12em;font-size:12px}.quote-card blockquote{font-size:14px;line-height:1.8;margin:16px 0 22px;max-width:360px}.person{display:flex;align-items:center;gap:11px}.person img{width:42px;height:42px;border-radius:50%;object-fit:cover}.person strong{display:block;font-size:11px;font-weight:700}.person small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.newsletter{margin:0 5.2vw 76px;padding:48px 5vw;background:var(--lime);display:flex;justify-content:space-between;align-items:center;gap:30px}.newsletter h2{font:50px/.9 var(--font-display);margin:0}.newsletter p{font-size:11px}.newsletter form{display:flex;max-width:390px;width:100%}.newsletter input{min-width:0;flex:1;border:0;background:white;padding:15px;font-size:11px}.newsletter button{border:0;background:var(--ink);color:white;padding:0 18px;font-size:9px;font-weight:800}
+.footer{background:var(--ink);color:white;padding:55px 5.2vw 22px}.footer-top{display:flex;justify-content:space-between;gap:30px;padding-bottom:55px}.footer .brand{font-size:48px}.footer p{color:#aaa;font-size:11px;line-height:1.8}.footer-cols{display:flex;gap:65px}.footer-col{display:flex;flex-direction:column;gap:12px}.footer-col b{font-size:9px;color:#aaa;letter-spacing:.13em;margin-bottom:6px}.footer-col a{font-size:10px}.footer-bottom{border-top:1px solid #41413d;padding-top:18px;display:flex;justify-content:space-between;color:#aaa;font-size:9px}
+.page-intro{padding:56px 5.2vw 35px}.page-intro h1{font:clamp(66px,9vw,112px)/.86 var(--font-display);margin:12px 0}.page-intro p{font-size:12px;color:var(--muted);max-width:490px;line-height:1.8}.shop-layout{padding:10px 5.2vw 80px;display:grid;grid-template-columns:190px 1fr;gap:42px}.filters h3{font-size:11px;margin:0 0 17px}.filter-group{margin-bottom:28px}.filter-group label{display:block;font-size:10px;margin:12px 0;color:#555}.filter-group input{margin-right:8px;accent-color:var(--red)}.filter-group select{width:100%;padding:10px;border:0;background:#eeede7;font-size:10px}.shop-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:10px;color:var(--muted)}.shop-toolbar select{border:0;background:transparent;font-size:10px;color:var(--ink);padding:8px}.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 15px}
+.detail-layout{padding:30px 5.2vw 80px;display:grid;grid-template-columns:1.1fr .9fr;gap:7vw}.detail-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail-gallery img{width:100%;height:320px;object-fit:cover;background:#eeede7}.detail-main{padding-top:25px}.detail-main h1{font:72px/.85 var(--font-display);margin:13px 0}.detail-price{font-size:15px;font-weight:600;margin:20px 0}.detail-main p{font-size:12px;line-height:1.8;color:var(--muted)}.size-row{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.size-btn{width:43px;height:40px;border:0;background:#eeede7;font-size:10px}.size-btn.selected{background:var(--ink);color:white}.detail-main .btn-dark{width:100%;justify-content:center}.detail-note{font-size:9px!important;margin-top:15px}
+.cart-layout{padding:35px 5.2vw 90px;display:grid;grid-template-columns:1.5fr .7fr;gap:7vw}.cart-items{min-width:0}.cart-row{display:grid;grid-template-columns:120px 1fr auto;gap:18px;padding:18px 0}.cart-row img{width:120px;height:125px;object-fit:cover;background:#eeede7}.cart-row h3{font-size:12px;margin:5px 0}.cart-row p{font-size:10px;color:var(--muted)}.qty{display:flex;align-items:center;gap:12px;margin-top:15px}.qty button{border:0;background:#eeede7;width:27px;height:27px}.remove{border:0;background:none;color:var(--muted);font-size:9px;text-decoration:underline;margin-left:8px}.summary{background:#eeede7;padding:25px;height:max-content}.summary h2{font:34px var(--font-display);margin:0 0 22px}.sum-line{display:flex;justify-content:space-between;font-size:11px;margin:14px 0}.sum-total{border-top:1px solid #d5d3cb;padding-top:17px;font-weight:800}.summary .btn-dark{width:100%;justify-content:center;margin-top:16px}.empty{text-align:center;padding:65px 20px;color:var(--muted);font-size:12px}
+.checkout-layout{padding:35px 5.2vw 90px;display:grid;grid-template-columns:1fr .75fr;gap:7vw}.checkout-form h2{font:38px var(--font-display);margin:25px 0 14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fields input,.fields select{width:100%;padding:14px;border:0;background:#eeede7;font-size:11px}.fields .wide{grid-column:1/-1}.checkout-summary{background:#eeede7;padding:25px;height:max-content}.checkout-summary h2{font:34px var(--font-display);margin:0 0 20px}.checkout-summary .btn-dark{width:100%;justify-content:center;margin-top:20px}.notice{font-size:10px;line-height:1.7;color:var(--muted);margin-top:14px}
+@media(max-width:850px){.site-header{padding:0 18px;height:68px}.nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:20px;flex-direction:column;gap:20px;align-items:flex-start}.nav.open{display:flex}.menu-toggle{display:block}.header-actions{gap:12px}.hero{padding:10px 12px 35px}.hero-panel{grid-template-columns:1fr}.hero-copy{padding:48px 28px 25px}.hero h1{font-size:100px}.hero-photo{min-height:360px;height:360px}.section{padding:55px 18px}.category-grid{grid-template-columns:repeat(2,1fr)}.category-card{height:245px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 11px}.product-image{height:clamp(180px,48vw,290px)}.quick-add{opacity:1;transform:none}.campaign{margin:0 18px 50px;grid-template-columns:1fr}.campaign-photo{height:260px}.campaign-copy{padding:35px 25px}.feed-grid{grid-template-columns:1fr 1fr}.feed-item{height:210px}.feed-item:first-child{grid-column:1/-1}.testimonials{grid-template-columns:1fr;gap:25px}.newsletter{margin:0 18px 50px;display:block;padding:35px 25px}.newsletter form{margin-top:20px}.footer{padding:40px 20px 20px}.footer-top{display:block}.footer-cols{gap:35px;margin-top:30px}.page-intro{padding:42px 20px 25px}.shop-layout{padding:10px 20px 60px;grid-template-columns:1fr;gap:20px}.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.filter-group{margin:0}.filter-group h3{margin-bottom:8px}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-layout{padding:15px 20px 60px;grid-template-columns:1fr;gap:25px}.detail-gallery img{height:230px}.detail-main{padding-top:0}.detail-main h1{font-size:62px}.cart-layout,.checkout-layout{padding:15px 20px 60px;grid-template-columns:1fr;gap:25px}.cart-row{grid-template-columns:90px 1fr auto;gap:12px}.cart-row img{width:90px;height:100px}.fields{grid-template-columns:1fr}.fields .wide{grid-column:auto}}
+@media(max-width:430px){.brand{font-size:39px}.header-actions .icon-link{display:none}.hero h1{font-size:84px}.category-card{height:205px}.category-name{font-size:31px}.shop-toolbar{align-items:flex-start;gap:10px}.filters{grid-template-columns:1fr 1fr}.filters .filter-group:last-child{grid-column:1/-1}.footer-cols{gap:22px}.footer-bottom{gap:10px;flex-direction:column}}
+
+.route-page{display:none}#page-home{display:block}
+
+/* Review refinements: typography, responsive overflow protection and subtle motion */
+:root{--font-display:'Barlow Condensed',Impact,sans-serif;--font-ui:'Plus Jakarta Sans',Arial,sans-serif}
+html,body{max-width:100%;overflow-x:hidden}
+body{min-width:320px}
+h1,h2,h3,p,a,button,small,strong,span{overflow-wrap:break-word}
+.hero h1,.section h2,.campaign-copy h2,.page-intro h1,.detail-main h1,.category-name,.brand{overflow-wrap:normal}
+.hero h1{max-width:100%;font-size:clamp(64px,10vw,148px);line-height:.88}
+.section h2,.campaign-copy h2,.page-intro h1{line-height:.94}
+.product-info{align-items:flex-start}
+.product-info>div{min-width:0}
+.product-info h3{overflow-wrap:anywhere}
+.price{flex-shrink:0}
+.category-name{max-width:calc(100% - 30px)}
+.type-preview-control{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:#aaa;font-size:9px;letter-spacing:.12em;font-weight:700}
+.type-preview-control select{max-width:100%;background:#292a27;color:#fff;border:1px solid #555;padding:9px 12px;font:10px var(--font-ui)}
+body[data-type="anton"]{--font-display:'Anton',Impact,sans-serif;--font-ui:'DM Sans',Arial,sans-serif}
+body[data-type="space"]{--font-display:'Space Grotesk',Arial,sans-serif;--font-ui:'Manrope',Arial,sans-serif}
+body[data-type="oswald"]{--font-display:'Oswald',Impact,sans-serif;--font-ui:'Roboto',Arial,sans-serif}
+body[data-type="barlow"]{--font-display:'Barlow Condensed',Impact,sans-serif;--font-ui:'Plus Jakarta Sans',Arial,sans-serif}
+body[data-type="space"] .hero h1,body[data-type="space"] .section h2,body[data-type="space"] .campaign-copy h2,
+body[data-type="space"] .page-intro h1,body[data-type="space"] .detail-main h1{font-weight:700;letter-spacing:-.07em}
+body[data-type="anton"] .hero h1,body[data-type="anton"] .section h2,body[data-type="anton"] .campaign-copy h2,
+body[data-type="anton"] .page-intro h1,body[data-type="anton"] .detail-main h1{letter-spacing:.005em}
+.reveal-in{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal-in.is-visible{opacity:1;transform:translateY(0)}
+.btn-dark,.btn-light,.bag-link{transition:background .2s ease,transform .2s ease}
+.btn-dark:hover,.btn-light:hover,.bag-link:hover{transform:translateY(-2px)}
+@media(max-width:850px){
+  .site-header{padding-inline:16px}
+  .nav{max-height:calc(100vh - 68px);overflow:auto}
+  .hero-panel{grid-template-columns:minmax(0,1fr)}
+  .hero-copy{padding:42px 22px 28px}
+  .hero h1{font-size:clamp(64px,15vw,104px);max-width:100%;letter-spacing:0}
+  .hero-photo{height:clamp(260px,65vw,390px);min-height:0}
+  .section-top{align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .section-link{white-space:nowrap}
+  .campaign-copy{padding:34px 22px}
+  .campaign-copy h2{font-size:clamp(52px,12vw,78px)}
+  .newsletter{padding:32px 22px}
+  .newsletter h2{font-size:clamp(40px,10vw,54px)}
+  .footer-cols{flex-wrap:wrap}
+  .detail-main h1{font-size:clamp(54px,12vw,72px)}
+  .cart-row{grid-template-columns:82px minmax(0,1fr);gap:12px}
+  .cart-row>.price{grid-column:2;justify-self:start}
+}
+@media(max-width:520px){
+  .announcement{font-size:8px;letter-spacing:.08em;padding-inline:8px;text-align:center}
+  .site-header{height:62px}
+  .brand{font-size:36px}
+  .nav{top:62px}
+  .header-actions{gap:8px}
+  .bag-link{padding:10px 11px;font-size:9px}
+  .hero{padding:8px 10px 28px}
+  .hero-copy{padding:34px 18px 24px}
+  .hero h1{font-size:clamp(58px,17vw,88px);line-height:.9}
+  .hero-copy p{max-width:100%}
+  .hero-photo{height:270px}
+  .section{padding:44px 15px}
+  .section h2{font-size:clamp(43px,12vw,62px)}
+  .category-grid{gap:9px}
+  .category-card{height:190px}
+  .category-name{left:12px;bottom:14px;font-size:28px}
+  .category-name small{font-size:8px}
+  .product-grid,.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 9px}
+  .product-image{height:clamp(145px,44vw,220px)}
+  .product-info{gap:5px;flex-direction:column}
+  .product-info h3{font-size:11px}
+  .price{font-size:10px}
+  .product-tag{top:8px;left:8px;font-size:7px;padding:6px}
+  .campaign{margin-inline:10px}
+  .feed-grid{gap:8px}
+  .feed-item{height:165px}
+  .quote-card blockquote{font-size:13px}
+  .newsletter{margin-inline:10px;padding:28px 18px}
+  .newsletter form{display:grid;grid-template-columns:1fr auto}
+  .newsletter button{padding:0 12px}
+  .footer{padding:35px 15px 18px}
+  .footer-cols{gap:20px}
+  .footer-col{min-width:85px}
+  .footer-bottom{font-size:8px}
+  .page-intro{padding:35px 15px 20px}
+  .page-intro h1{font-size:clamp(58px,15vw,88px)}
+  .shop-layout{padding-inline:15px}
+  .filters{grid-template-columns:1fr 1fr}
+  .shop-toolbar{flex-wrap:wrap}
+  .detail-layout{padding-inline:15px}
+  .detail-gallery{gap:7px}
+  .detail-gallery img{height:clamp(150px,43vw,220px)}
+  .cart-layout,.checkout-layout{padding-inline:15px}
+  .cart-row img{width:82px;height:95px}
+  .type-preview-control{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .reveal-in{opacity:1;transform:none}
+}
+
+
+/* Requested V2 refinements */
+:root{--font-display:'Barlow Condensed',Impact,sans-serif;--font-ui:'Plus Jakarta Sans',Arial,sans-serif}
+body{font-family:var(--font-ui)}
+h1,h2,h3,.brand,.category-name,.page-intro h1,.detail-main h1{font-family:var(--font-display)}
+.brand{display:inline-flex;align-items:center;gap:4px;font-size:49px;letter-spacing:-.035em;font-weight:800;transform:skew(-5deg)}
+.brand-mark{display:inline-flex;color:var(--red);font-family:var(--font-ui);font-size:19px;transform:rotate(12deg);margin-left:2px}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo{overflow:hidden}
+.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.04),rgba(0,0,0,.14));pointer-events:none}
+.typewriter-title .typed-line{display:inline-block;min-height:.9em}
+.typing-caret{display:inline-block;width:3px;height:.72em;background:var(--red);margin-left:5px;vertical-align:baseline;animation:caretBlink .8s steps(2,start) infinite}
+@keyframes caretBlink{to{visibility:hidden}}
+.product-tag{font-family:var(--font-ui);font-size:10px;letter-spacing:.01em;font-weight:700;text-transform:none;border-radius:7px;padding:8px 11px;background:var(--lime);color:var(--ink)}
+select,.shop-toolbar select,.filters select,.checkout-form select{
+ appearance:none;-webkit-appearance:none;background-color:#fff;color:var(--ink);
+ border:1px solid #deded5;border-radius:8px;padding:12px 38px 12px 14px;
+ font:600 11px var(--font-ui);cursor:pointer;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23171817' stroke-width='1.4'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 13px center
+}
+select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(23,24,23,.08)}
+a,button{transition:background-color .2s,color .2s,transform .2s,opacity .2s}
+button:active,.btn-dark:active,.btn-light:active{transform:scale(.97)}
+.shoe-loader{position:fixed;inset:0;background:rgba(23,24,23,.84);z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:white;opacity:0;pointer-events:none;transition:opacity .2s}
+.shoe-loader.active{opacity:1;pointer-events:auto}
+.shoe-loader .sneaker{font-size:48px;display:block;animation:sneakerRun .65s ease-in-out infinite alternate}
+.shoe-loader p{font:700 11px var(--font-ui);letter-spacing:.15em;text-transform:uppercase;margin:0}
+@keyframes sneakerRun{from{transform:translateX(-24px) rotate(-12deg)}to{transform:translateX(24px) rotate(12deg)}}
+.product-card .product-image img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.product-card:hover .product-image img{transform:scale(1.055)}
+.category-card img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.category-card:hover img{transform:scale(1.045)}
+@media(max-width:700px){.hero-video{min-height:300px}.brand{font-size:43px}}
+@media(prefers-reduced-motion:reduce){.typing-caret,.shoe-loader .sneaker{animation:none}.product-card .product-image img,.category-card img{transition:none}}
+
+/* Interaction refinements: subtle product motion, editorial art movement, and clear action feedback */
+.product-card{transition:transform .28s ease}
+.product-card:hover{transform:translateY(-3px)}
+.product-image{isolation:isolate}
+.product-image img{will-change:transform}
+.product-card:hover .product-image img{transform:scale(1.075) rotate(-1deg)}
+.product-tag{z-index:2;transition:transform .25s ease,box-shadow .25s ease}
+.product-card:hover .product-tag{transform:translateY(-2px);box-shadow:0 5px 14px #17181718}
+.quick-add{z-index:3;border-radius:3px}
+.quick-add:focus-visible,.btn-dark:focus-visible,.btn-light:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.feed-item{position:relative}
+.feed-item img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s}
+.feed-item:hover img{transform:scale(1.065);filter:saturate(1.08)}
+.campaign-photo{overflow:hidden}
+.campaign-photo img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.campaign:hover .campaign-photo img{transform:scale(1.035)}
+.hero-video{background:#d7d8cc}
+.hero-photo{background:#d7d8cc}
+.shoe-loader{visibility:hidden}
+.shoe-loader.active{visibility:visible}
+.shoe-loader .loader-track{width:190px;height:3px;background:#ffffff35;overflow:hidden;border-radius:99px}
+.shoe-loader .loader-track span{display:block;width:38%;height:100%;background:var(--lime);animation:loaderTrack .8s ease-in-out infinite alternate}
+.shoe-loader .loader-success{font-size:10px;color:#d9f04a;letter-spacing:.08em;min-height:14px}
+@keyframes loaderTrack{from{transform:translateX(-10%)}to{transform:translateX(180%)}}
+@media(hover:none){.quick-add{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .product-card,.product-image img,.product-tag,.feed-item img,.campaign-photo img{transition:none!important}
+ .product-card:hover,.product-card:hover .product-image img,.feed-item:hover img,.campaign:hover .campaign-photo img{transform:none!important}
+}
+
+
+/* Click feedback: a sneaker runs across the button itself. */
+.btn-dark,.btn-light,.quick-add,.newsletter button,#placeOrder,.qty button{position:relative;overflow:hidden;isolation:isolate}
+.btn-dark::before,.btn-light::before,.quick-add::before,.newsletter button::before,#placeOrder::before,.qty button::before{content:"👟";position:absolute;z-index:5;left:-2.1em;top:50%;transform:translateY(-50%);font-size:1.2em;line-height:1;opacity:0;pointer-events:none}
+.button-running{pointer-events:none!important;color:transparent!important}
+.button-running::before{opacity:1!important;animation:kicksSneakerRun .85s linear infinite!important}
+@keyframes kicksSneakerRun{0%{left:-2.1em;transform:translateY(-50%) rotate(-12deg)}40%{transform:translateY(-62%) rotate(8deg)}70%{transform:translateY(-48%) rotate(-5deg)}100%{left:calc(100% + .3em);transform:translateY(-50%) rotate(-12deg)}}
+@media(prefers-reduced-motion:reduce){.button-running::before{animation:none!important;left:45%;opacity:1!important}}
+.shoe-loader{display:none!important}
+
+
+.checkout-form input,.checkout-form select{min-width:0}
+
+/* Quick add stays on the photo */
+.product-media{position:relative}
+.product-media .quick-add{position:absolute}
+.quick-add.button-running,.quick-add:focus-visible{opacity:1;transform:none}
+/* Sneaker walks across the button, one step at a time */
+.button-running::before{left:0;color:initial;animation:sneakerWalk 1.3s linear forwards!important}
+@keyframes sneakerWalk{
+ 0%{left:-12%;transform:translateY(-50%) scaleX(-1) rotate(0)}
+ 12%,37%,62%,87%{transform:translateY(-75%) scaleX(-1) rotate(14deg)}
+ 25%,50%,75%{transform:translateY(-45%) scaleX(-1) rotate(-6deg)}
+ 100%{left:108%;transform:translateY(-50%) scaleX(-1) rotate(0)}}
+.bag-link.bump{animation:bump .5s ease}
+@keyframes bump{35%{transform:scale(1.18);background:var(--red)}70%{transform:scale(.95)}}
+.product-grid .product-card,.shop-grid .product-card,.cart-row{animation:rise .45s ease backwards}
+.product-card:nth-child(2){animation-delay:.07s!important}
+.product-card:nth-child(3){animation-delay:.14s!important}
+.product-card:nth-child(4){animation-delay:.21s!important}
+@keyframes rise{from{opacity:0;translate:0 14px}}
+.size-btn.selected{animation:bump .35s ease}
+@media(prefers-reduced-motion:reduce){.product-card,.cart-row,.bag-link.bump,.size-btn.selected{animation:none!important}.button-running::before{animation:none!important;left:45%}}
+
+.product-card .product-image img{mix-blend-mode:normal;filter:none;opacity:1}
+.qty .remove{width:auto;min-width:max-content;padding:0 12px;white-space:nowrap}
+.typed-line{display:inline-block;min-height:1em;white-space:nowrap}
+/* Two big sneakers take turns stepping across the button */
+.button-running::before,.button-running::after{content:""!important;position:absolute;z-index:5;top:auto!important;bottom:4px;left:-46px;width:42px!important;height:27px!important;transform:none;opacity:1!important;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'><path d='M4 6l10-2 5 7 7-3 9 7 8 3c3 1 3 4 3 5H3z' fill='%23d9f04a' stroke='%23171817' stroke-width='2' stroke-linejoin='round'/><path d='M3 23h43c0 3-2 5-5 5H6c-2 0-3-2-3-5z' fill='white' stroke='%23171817' stroke-width='2'/><path d='M20 12l4 4M25 10l4 4M7 15h10' stroke='%23171817' stroke-width='2' fill='none'/></svg>") center/contain no-repeat;pointer-events:none;animation:stepA 2.2s linear forwards!important}
+.button-running::after{animation-name:stepB!important}
+@keyframes stepA{0%{left:calc(0% - 40px);translate:0 0px;rotate:0deg}10%{left:calc(10% - 35px);translate:0 -7px;rotate:-16deg}20%{left:calc(20% - 30px);translate:0 0px;rotate:0deg}30%{left:calc(30% - 25px);translate:0 -7px;rotate:-16deg}40%{left:calc(40% - 20px);translate:0 0px;rotate:0deg}50%{left:calc(50% - 15px);translate:0 -7px;rotate:-16deg}60%{left:calc(60% - 10px);translate:0 0px;rotate:0deg}70%{left:calc(70% - 5px);translate:0 -7px;rotate:-16deg}80%{left:calc(80% - 0px);translate:0 0px;rotate:0deg}90%{left:calc(90% - -5px);translate:0 -7px;rotate:-16deg}100%{left:calc(100% - -10px);translate:0 0px;rotate:0deg}}
+@keyframes stepB{0%{left:calc(0% - 60px);translate:0 -7px;rotate:-16deg}10%{left:calc(10% - 55px);translate:0 0px;rotate:0deg}20%{left:calc(20% - 50px);translate:0 -7px;rotate:-16deg}30%{left:calc(30% - 45px);translate:0 0px;rotate:0deg}40%{left:calc(40% - 40px);translate:0 -7px;rotate:-16deg}50%{left:calc(50% - 35px);translate:0 0px;rotate:0deg}60%{left:calc(60% - 30px);translate:0 -7px;rotate:-16deg}70%{left:calc(70% - 25px);translate:0 0px;rotate:0deg}80%{left:calc(80% - 20px);translate:0 -7px;rotate:-16deg}90%{left:calc(90% - 15px);translate:0 0px;rotate:0deg}100%{left:calc(100% - 10px);translate:0 -7px;rotate:-16deg}}
+@media(prefers-reduced-motion:reduce){.button-running::before,.button-running::after{animation:none!important;left:40%}}
+</style><body><script>const PRODUCTS_DATA=[{"id": "ridge90", "name": "Air Ridge 90", "type": "Daily running trainer", "category": "Running", "price": 190000, "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85", "tag": "NEW DROP", "description": "A dependable everyday trainer with a cushioned ride for steady miles and long days.", "sort": 0}, {"id": "highpost88", "name": "Highpost 88", "type": "Basketball high-top", "category": "Basketball", "price": 215000, "image": "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=85", "tag": "BEST SELLER", "description": "A supportive court-inspired silhouette made for quick changes of direction.", "sort": 1}, {"id": "strandlow", "name": "Strand Low", "type": "Everyday low profile", "category": "Lifestyle", "price": 137000, "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85", "tag": "EVERYDAY", "description": "A clean low-profile shoe that fits easily into an everyday rotation.", "sort": 2}, {"id": "trailform", "name": "Trailform XT", "type": "Outdoor trail shoe", "category": "Outdoor", "price": 205000, "image": "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=900&q=85", "tag": "TRAIL", "description": "A versatile outdoor shoe with a stable feel for mixed terrain.", "sort": 3}, {"id": "paceflex", "name": "Paceflex 2", "type": "Lightweight running shoe", "category": "Running", "price": 172000, "image": "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=85", "tag": "NEW DROP", "description": "A lightweight option for daily movement and shorter training sessions.", "sort": 4}, {"id": "courtline", "name": "Courtline Pro", "type": "Performance basketball", "category": "Basketball", "price": 236000, "image": "https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=900&q=85", "tag": "COURT", "description": "A court-ready profile with a secure fit and responsive feel.", "sort": 5}, {"id": "everyday01", "name": "Everyday 01", "type": "Classic lifestyle sneaker", "category": "Lifestyle", "price": 130000, "image": "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=85", "tag": "ESSENTIAL", "description": "A simple everyday sneaker with a timeless shape.", "sort": 6}, {"id": "ridgewalk", "name": "Ridgewalk Mid", "type": "Outdoor mid-cut shoe", "category": "Outdoor", "price": 222000, "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85", "tag": "OUTDOOR", "description": "A supportive mid-cut option for walks and outdoor days.", "sort": 7}],PAGES={"home": "<div class=\"announcement\">COMPLIMENTARY DELIVERY ON ORDERS FROM \u20a6220,000<\/div>\n<header class=\"site-header\"><button class=\"menu-toggle\" aria-label=\"Open menu\">\u2630<\/button><a class=\"brand\" href=\"index.html\">KICKS<span class=\"brand-mark\">\u2733<\/span><\/a><nav class=\"nav\"><a href=\"shop.html\">Shop all<\/a><a href=\"shop.html?category=Running\">Running<\/a><a href=\"shop.html?category=Basketball\">Basketball<\/a><a href=\"shop.html?category=Lifestyle\">Lifestyle<\/a><a href=\"shop.html?category=Outdoor\">Outdoor<\/a><\/nav><div class=\"header-actions\"><a class=\"icon-link\" href=\"shop.html\">SEARCH<\/a><a class=\"bag-link\" href=\"cart.html\">BAG (<span data-bag-count>0<\/span>)<\/a><\/div><\/header><main><section class=\"hero\"><div class=\"hero-panel\"><div class=\"hero-copy\"><h1 class=\"typewriter-title\" aria-label=\"Reimagined comfort\"><span class=\"typed-line\" data-text=\"REIMAGINED\"><\/span><br><span class=\"typed-line accent\" data-text=\"COMFORT.\"><\/span><i class=\"typing-caret\" aria-hidden=\"true\"><\/i><\/h1><p>Not just shoes. The right pair for the miles, the court and the everyday in between.<\/p><a class=\"btn-dark hero-cta\" href=\"shop.html\">SHOP THE COLLECTION <\/a><\/div><div class=\"hero-photo\"><video class=\"hero-video\" autoplay muted loop playsinline preload=\"auto\" poster=\"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=1400&q=90\" aria-label=\"Runner wearing sneakers in motion\"><source src=\"https://videos.pexels.com/video-files/8533453/8533453-hd_1920_1080_25fps.mp4\" type=\"video/mp4\"><source src=\"https://videos.pexels.com/video-files/8520623/8520623-hd_1920_1080_25fps.mp4\" type=\"video/mp4\"><\/video><span class=\"hero-label\">MADE FOR MOVEMENT<\/span><\/div><\/div><\/section>\n\n<section class=\"section\"><div class=\"section-top\"><div><h2>SHOP BY CATEGORY<\/h2><\/div><a class=\"section-link\" href=\"shop.html\">VIEW ALL <\/a><\/div><div class=\"category-grid\"><a class=\"category-card\" href=\"shop.html?category=Running\"><img src=\"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=85\" alt=\"Runner on a road\"><span class=\"category-name\"><small>01 / PERFORMANCE<\/small>RUNNING<\/span><\/a><a class=\"category-card\" href=\"shop.html?category=Basketball\"><img src=\"https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=85\" alt=\"Basketball court\"><span class=\"category-name\"><small>02 / COURT<\/small>BASKETBALL<\/span><\/a><a class=\"category-card\" href=\"shop.html?category=Lifestyle\"><img src=\"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85\" alt=\"Lifestyle sneakers\"><span class=\"category-name\"><small>03 / EVERYDAY<\/small>LIFESTYLE<\/span><\/a><a class=\"category-card\" href=\"shop.html?category=Outdoor\"><img src=\"https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=85\" alt=\"Outdoor trail landscape\"><span class=\"category-name\"><small>04 / TRAIL<\/small>OUTDOOR<\/span><\/a><\/div><\/section>\n<section class=\"section\" style=\"padding-top:5px\"><div class=\"section-top\"><div><h2>NEW DROPS<\/h2><\/div><a class=\"section-link\" href=\"shop.html\">SHOP NEW DROPS <\/a><\/div><div class=\"product-grid\" id=\"newDrops\"><\/div><\/section>\n<section class=\"section\" style=\"padding-top:10px\"><div class=\"section-top\"><div><h2>BEST SELLERS<\/h2><\/div><a class=\"section-link\" href=\"shop.html\">SHOP BEST SELLERS <\/a><\/div><div class=\"product-grid\" id=\"bestSellers\"><\/div><\/section>\n<section class=\"campaign\"><div class=\"campaign-photo\"><img src=\"https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1200&q=90\" alt=\"Footwear lifestyle editorial\"><\/div><div class=\"campaign-copy\"><h2>NOT JUST<br>SHOES.<\/h2><p>Good footwear earns its place in your rotation. Explore considered pairs for training, court time and everyday life.<\/p><a class=\"btn-dark\" href=\"shop.html\">FIND YOUR PAIR <\/a><\/div><\/section>\n<section class=\"section\"><div class=\"section-top\"><div><h2>SHOP THE FEED<\/h2><\/div><a class=\"section-link\" href=\"shop.html\">SHOP ALL <\/a><\/div><div class=\"feed-grid\"><a class=\"feed-item\" href=\"product.html?id=ridge90\"><img src=\"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85\" alt=\"Red sneaker editorial\"><\/a><a class=\"feed-item\" href=\"product.html?id=highpost88\"><img src=\"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=85\" alt=\"High top sneaker editorial\"><\/a><a class=\"feed-item\" href=\"product.html?id=strandlow\"><img src=\"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85\" alt=\"Casual sneaker editorial\"><\/a><\/div><\/section>\n<section class=\"section\" style=\"padding-top:5px\"><div class=\"section-top\"><div><h2>WHAT RUNNERS SAY<\/h2><\/div><\/div><div class=\"testimonials\"><article class=\"quote-card\"><div class=\"stars\">\u2605\u2605\u2605\u2605\u2605<\/div><blockquote>\u201cThe Air Ridge 90 held up through my training block. A dependable daily trainer that feels good mile after mile.\u201d<\/blockquote><div class=\"person\"><img src=\"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=85\" alt=\"Portrait of Tomi\"><div><strong>Tomi A.<\/strong><small>Verified buyer \u00b7 Air Ridge 90<\/small><\/div><\/div><\/article><article class=\"quote-card\"><div class=\"stars\">\u2605\u2605\u2605\u2605\u2605<\/div><blockquote>\u201cHighpost 88 fits true to size and gives me the support I want on court. It has become part of my regular rotation.\u201d<\/blockquote><div class=\"person\"><img src=\"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=85\" alt=\"Portrait of Daniel\"><div><strong>Daniel O.<\/strong><small>Verified buyer \u00b7 Highpost 88<\/small><\/div><\/div><\/article><article class=\"quote-card\"><div class=\"stars\">\u2605\u2605\u2605\u2605\u2605<\/div><blockquote>\u201cThe Strand Low is easy to wear every day. Simple shape, comfortable feel and no fuss.\u201d<\/blockquote><div class=\"person\"><img src=\"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&h=120&q=85\" alt=\"Portrait of Ada\"><div><strong>Ada N.<\/strong><small>Verified buyer \u00b7 Strand Low<\/small><\/div><\/div><\/article><\/div><\/section>\n<section class=\"newsletter\"><div><h2>GOOD THINGS<br>ARE IN MOTION.<\/h2><p>Get first word on new drops and restocks.<\/p><\/div><form id=\"newsletter\"><input name=\"email\" type=\"email\" placeholder=\"Your email address\" required><button>JOIN THE LIST <\/button><\/form><\/section><\/main><footer class=\"footer\"><div class=\"footer-top\"><div><a class=\"brand\" href=\"index.html\">KICKS<span class=\"brand-mark\">\u2733<\/span><\/a><p>Shoes for the pavement, the court<br>and everywhere between.<\/p><\/div><div class=\"footer-cols\"><div class=\"footer-col\"><b>SHOP<\/b><a href=\"shop.html\">Shop all<\/a><a href=\"shop.html?category=Running\">Running<\/a><a href=\"shop.html?category=Basketball\">Basketball<\/a><a href=\"shop.html?category=Lifestyle\">Lifestyle<\/a><\/div><div class=\"footer-col\"><b>HELP<\/b><a href=\"cart.html\">Your bag<\/a><a href=\"checkout.html\">Checkout<\/a><a href=\"mailto:hello@example.com\">Contact<\/a><\/div><div class=\"footer-col\"><b>FOLLOW<\/b><a href=\"https://www.instagram.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Instagram<\/a><a href=\"https://www.tiktok.com/\" target=\"_blank\" rel=\"noopener noreferrer\">TikTok<\/a><\/div><\/div><\/div>\n<div class=\"footer-bottom\"><span>\u00a9 2026 KICKS | LAGOS READY<\/span><span>SECURE PAYMENT BY PAYSTACK<\/span><\/div><\/footer>\n", "shop": "<div class=\"announcement\">COMPLIMENTARY DELIVERY ON ORDERS FROM \u20a6220,000<\/div>\n<header class=\"site-header\"><button class=\"menu-toggle\" aria-label=\"Open menu\">\u2630<\/button><a class=\"brand\" href=\"index.html\">KICKS<span class=\"brand-mark\">\u2733<\/span><\/a><nav class=\"nav\"><a href=\"shop.html\">Shop all<\/a><a href=\"shop.html?category=Running\">Running<\/a><a href=\"shop.html?category=Basketball\">Basketball<\/a><a href=\"shop.html?category=Lifestyle\">Lifestyle<\/a><a href=\"shop.html?category=Outdoor\">Outdoor<\/a><\/nav><div class=\"header-actions\"><a class=\"icon-link\" href=\"shop.html\">SEARCH<\/a><a class=\"bag-link\" href=\"cart.html\">BAG (<span data-bag-count>0<\/span>)<\/a><\/div><\/header><main><section class=\"page-intro\"><h1>SHOP ALL SHOES.<\/h1><p>Find the pair for your pace, your court and your everyday. Browse the collection below.<\/p><\/section><section class=\"shop-layout\"><aside class=\"filters\"><div class=\"filter-group\"><h3>CATEGORY<\/h3><select id=\"categoryFilter\"><option>All<\/option><option>Running<\/option><option>Basketball<\/option><option>Lifestyle<\/option><option>Outdoor<\/option><\/select><\/div><div class=\"filter-group\"><h3>PRICE<\/h3><select id=\"priceFilter\"><option>All<\/option><option value=\"low\">Under \u20a6150,000<\/option><option value=\"mid\">\u20a6150,000\u2013\u20a6220,000<\/option><option value=\"high\">Over \u20a6220,000<\/option><\/select><\/div><div class=\"filter-group\"><h3>COLLECTION<\/h3><label><input type=\"checkbox\" checked disabled> In store<\/label><\/div><\/aside><div><div class=\"shop-toolbar\"><span id=\"resultCount\">8 demo pairs<\/span><label>Sort by <select id=\"sortFilter\"><option value=\"featured\">Featured<\/option><option value=\"low\">Price: low to high<\/option><option value=\"high\">Price: high to low<\/option><option value=\"az\">Name: A to Z<\/option><\/select><\/label><\/div><div class=\"shop-grid\" id=\"shopGrid\"><\/div><\/div><\/section><\/main><footer class=\"footer\"><div class=\"footer-top\"><div><a class=\"brand\" href=\"index.html\">KICKS<span class=\"brand-mark\">\u2733<\/span><\/a><p>Shoes for the pavement, the court<br>and everywhere between.<\/p><\/div><div class=\"footer-cols\"><div class=\"footer-col\"><b>SHOP<\/b><a href=\"shop.html\">Shop all<\/a><a href=\"shop.html?category=Running\">Running<\/a><a href=\"shop.html?category=Basketball\">Basketball<\/a><a href=\"shop.html?category=Lifestyle\">Lifestyle<\/a><\/div><div class=\"footer-col\"><b>HELP<\/b><a href=\"cart.html\">Your bag<\/a><a href=\"checkout.html\">Checkout<\/a><a href=\"mailto:hello@example.com\">Contact<\/a><\/div><div class=\"footer-col\"><b>FOLLOW<\/b><a href=\"https://www.instagram.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Instagram<\/a><a href=\"https://www.tiktok.com/\" target=\"_blank\" rel=\"noopener noreferrer\">TikTok<\/a><\/div><\/div><\/div>\n<div class=\"footer-bottom\"><span>\u00a9 2026 KICKS | LAGOS READY<\/span><span>SECURE PAYMENT BY PAYSTACK<\/span><\/div><\/footer>\n", "product": "<div class=\"announcement\">COMPLIMENTARY DELIVERY ON ORDERS FROM \u20a6220,000<\/div>\n<header class=\"site-header\"><button class=\"menu-toggle\" aria-label=\"Open menu\">\u2630<\/button><a class=\"brand\" href=\"index.html\">KICKS<span class=\"brand-mark\">\u2733<\/span><\/a><nav class=\"nav\"><a href=\"shop.html\">Shop all<\/a><a href=\"shop.html?category=Running\">Running<\/a><a href=\"shop.html?category=Basketball\">Basketball<\/a><a href=\"shop.html?category=Lifestyle\">Lifestyle<\/a><a href=\"shop.html?category=Outdoor\">Outdoor<\/a><\/nav><div class=\"header-actions\"><a class=\"icon-link\" href=\"shop.html\">SEARCH<\/a><a class=\"bag-link\" href=\"cart.html\">BAG (<span data-bag-count>0<\/span>)<\/a><\/div><\/header><main><div class=\"detail-layout\"><div class=\"detail-gallery\"><img id=\"detailImage\" src=\"\" alt=\"\"><img src=\"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80\" alt=\"Product detail view\"><img src=\"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80\" alt=\"Footwear styling\"><img src=\"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80\" alt=\"Sneaker detail\"><\/div><div class=\"detail-main\"><h1 id=\"detailName\">AIR RIDGE 90<\/h1><p id=\"detailType\"><\/p><div class=\"detail-price\" id=\"detailPrice\">$128.00<\/div><p id=\"detailDescription\"><\/p><p>SELECT SIZE (US)<\/p><div class=\"size-row\"><button class=\"size-btn\">7<\/button><button class=\"size-btn\">8<\/button><button class=\"size-btn selected\">9<\/button><button class=\"size-btn\">10<\/button><button class=\"size-btn\">11<\/button><button class=\"size-btn\">12<\/button><\/div><button class=\"btn-dark\" id=\"addDetail\">ADD TO BAG <\/button><\/div><\/div><section class=\"section\" style=\"padding-top:10px\"><div class=\"section-top\"><div><h2>MORE FROM KICKS<\/h2><\/div><a class=\"section-link\" href=\"shop.html\">SHOP ALL <\/a><\/div><div class=\"product-grid\" id=\"relatedGrid\"><\/div><\/section><\/main><footer class=\"footer\"><div class=\"footer-top\"><div><a class=\"brand\" href=\"index.html\">KICKS<span class=\"brand-mark\">\u2733<\/span><\/a><p>Shoes for the pavement, the court<br>and everywhere between.<\/p><\/div><div class=\"footer-cols\"><div class=\"footer-col\"><b>SHOP<\/b><a href=\"shop.html\">Shop all<\/a><a href=\"shop.html?category=Running\">Running<\/a><a href=\"shop.html?category=Basketball\">Basketball<\/a><a href=\"shop.html?category=Lifestyle\">Lifestyle<\/a><\/div><div class=\"footer-col\"><b>HELP<\/b><a href=\"cart.html\">Your bag<\/a><a href=\"checkout.html\">Checkout<\/a><a href=\"mailto:hello@example.com\">Contact<\/a><\/div><div class=\"footer-col\"><b>FOLLOW<\/b><a href=\"https://www.instagram.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Instagram<\/a><a href=\"https://www.tiktok.com/\" target=\"_blank\" rel=\"noopener noreferrer\">TikTok<\/a><\/div><\/div><\/div>\n<div class=\"footer-bottom\"><span>\u00a9 2026 KICKS | LAGOS READY<\/span><span>SECURE PAYMENT BY PAYSTACK<\/span><\/div><\/footer>\n", "cart": "<div class=\"announcement\">COMPLIMENTARY DELIVERY ON ORDERS FROM \u20a6220,000<\/div>\n<header class=\"site-header\"><button class=\"menu-toggle\" aria-label=\"Open menu\">\u2630<\/button><a class=\"brand\" href=\"index.html\">KICKS<span class=\"brand-mark\">\u2733<\/span><\/a><nav class=\"nav\"><a href=\"shop.html\">Shop all<\/a><a href=\"shop.html?category=Running\">Running<\/a><a href=\"shop.html?category=Basketball\">Basketball<\/a><a href=\"shop.html?category=Lifestyle\">Lifestyle<\/a><a href=\"shop.html?category=Outdoor\">Outdoor<\/a><\/nav><div class=\"header-actions\"><a class=\"icon-link\" href=\"shop.html\">SEARCH<\/a><a class=\"bag-link\" href=\"cart.html\">BAG (<span data-bag-count>0<\/span>)<\/a><\/div><\/header><main><section class=\"page-intro\"><h1>YOUR BAG.<\/h1><p>Check your pairs before heading to the checkout.<\/p><\/section><section class=\"cart-layout\"><div class=\"cart-items\" id=\"cartItems\"><\/div><aside class=\"summary\"><h2>ORDER SUMMARY<\/h2><div class=\"sum-line\"><span>Subtotal<\/span><b id=\"subtotal\">$0.00<\/b><\/div><div class=\"sum-line\"><span>Delivery<\/span><span>Calculated at checkout<\/span><\/div><div class=\"sum-line sum-total\"><span>Estimated total<\/span><b id=\"cartTotal\">$0.00<\/b><\/div><a class=\"btn-dark\" href=\"checkout.html\">CONTINUE TO CHECKOUT <\/a><p class=\"notice\">Payments are handled by Paystack.<\/p><a class=\"section-link\" style=\"display:inline-block;margin-top:20px\" href=\"shop.html\">CONTINUE SHOPPING<\/a><\/aside><\/section><\/main><footer class=\"footer\"><div class=\"footer-top\"><div><a class=\"brand\" href=\"index.html\">KICKS<span class=\"brand-mark\">\u2733<\/span><\/a><p>Shoes for the pavement, the court<br>and everywhere between.<\/p><\/div><div class=\"footer-cols\"><div class=\"footer-col\"><b>SHOP<\/b><a href=\"shop.html\">Shop all<\/a><a href=\"shop.html?category=Running\">Running<\/a><a href=\"shop.html?category=Basketball\">Basketball<\/a><a href=\"shop.html?category=Lifestyle\">Lifestyle<\/a><\/div><div class=\"footer-col\"><b>HELP<\/b><a href=\"cart.html\">Your bag<\/a><a href=\"checkout.html\">Checkout<\/a><a href=\"mailto:hello@example.com\">Contact<\/a><\/div><div class=\"footer-col\"><b>FOLLOW<\/b><a href=\"https://www.instagram.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Instagram<\/a><a href=\"https://www.tiktok.com/\" target=\"_blank\" rel=\"noopener noreferrer\">TikTok<\/a><\/div><\/div><\/div>\n<div class=\"footer-bottom\"><span>\u00a9 2026 KICKS | LAGOS READY<\/span><span>SECURE PAYMENT BY PAYSTACK<\/span><\/div><\/footer>\n", "checkout": "<div class=\"announcement\">COMPLIMENTARY DELIVERY ON ORDERS FROM \u20a6220,000<\/div>\n<header class=\"site-header\"><button class=\"menu-toggle\" aria-label=\"Open menu\">\u2630<\/button><a class=\"brand\" href=\"index.html\">KICKS<span class=\"brand-mark\">\u2733<\/span><\/a><nav class=\"nav\"><a href=\"shop.html\">Shop all<\/a><a href=\"shop.html?category=Running\">Running<\/a><a href=\"shop.html?category=Basketball\">Basketball<\/a><a href=\"shop.html?category=Lifestyle\">Lifestyle<\/a><a href=\"shop.html?category=Outdoor\">Outdoor<\/a><\/nav><div class=\"header-actions\"><a class=\"icon-link\" href=\"shop.html\">SEARCH<\/a><a class=\"bag-link\" href=\"cart.html\">BAG (<span data-bag-count>0<\/span>)<\/a><\/div><\/header><main><section class=\"page-intro\"><h1>CHECKOUT.<\/h1><p>Enter your delivery details, then pay with Paystack.<\/p><\/section><section class=\"checkout-layout\"><form class=\"checkout-form\" id=\"checkoutForm\"><h2>CONTACT<\/h2><div class=\"fields\"><input class=\"wide\" type=\"email\" placeholder=\"Email address\" name=\"email\" required><input placeholder=\"First name\" name=\"first_name\" required><input placeholder=\"Last name\" name=\"last_name\" required><input class=\"wide\" placeholder=\"Phone number (optional)\" name=\"phone\"><\/div><h2>DELIVERY ADDRESS<\/h2><div class=\"fields\"><input class=\"wide\" placeholder=\"Address\" name=\"address\" required><input placeholder=\"City\" name=\"city\" required><input placeholder=\"State / Region\" name=\"state\" required><input placeholder=\"Postal code\" name=\"postal_code\"><select name=\"country\"><option>Nigeria<\/option><option>Ghana<\/option><option>Other<\/option><\/select><\/div><h2>DELIVERY METHOD<\/h2><p class=\"notice\">Standard delivery: \u20a65,000, free from \u20a6220,000<\/p><\/form><aside class=\"checkout-summary\"><h2>YOUR ORDER<\/h2><div id=\"checkoutItems\"><\/div><div class=\"sum-line sum-total\"><span>Total<\/span><b id=\"checkoutTotal\">$0.00<\/b><\/div><button class=\"btn-dark\" id=\"placeOrder\" form=\"checkoutForm\">PAY WITH PAYSTACK<\/button><p class=\"notice\" id=\"checkoutMsg\" role=\"status\"><\/p><\/aside><\/section><\/main><footer class=\"footer\"><div class=\"footer-top\"><div><a class=\"brand\" href=\"index.html\">KICKS<span class=\"brand-mark\">\u2733<\/span><\/a><p>Shoes for the pavement, the court<br>and everywhere between.<\/p><\/div><div class=\"footer-cols\"><div class=\"footer-col\"><b>SHOP<\/b><a href=\"shop.html\">Shop all<\/a><a href=\"shop.html?category=Running\">Running<\/a><a href=\"shop.html?category=Basketball\">Basketball<\/a><a href=\"shop.html?category=Lifestyle\">Lifestyle<\/a><\/div><div class=\"footer-col\"><b>HELP<\/b><a href=\"cart.html\">Your bag<\/a><a href=\"checkout.html\">Checkout<\/a><a href=\"mailto:hello@example.com\">Contact<\/a><\/div><div class=\"footer-col\"><b>FOLLOW<\/b><a href=\"https://www.instagram.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Instagram<\/a><a href=\"https://www.tiktok.com/\" target=\"_blank\" rel=\"noopener noreferrer\">TikTok<\/a><\/div><\/div><\/div>\n<div class=\"footer-bottom\"><span>\u00a9 2026 KICKS | LAGOS READY<\/span><span>SECURE PAYMENT BY PAYSTACK<\/span><\/div><\/footer>\n"};
+window.previewApi = async path => path === 'products' ? PRODUCTS_DATA : path === 'orders' ? { url: '#preview' } : {};
+const $ = s => document.querySelector(s);
+let params, PRODUCTS = [];
+const money = n => '₦' + Number(n).toLocaleString('en-NG');
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const getCart = () => { try { return JSON.parse(localStorage.getItem('kicksCart')) || []; } catch { return []; } };
+const setCart = c => { localStorage.setItem('kicksCart', JSON.stringify(c)); bag(); };
+const bag = () => document.querySelectorAll('[data-bag-count]').forEach(e => e.textContent = getCart().reduce((s, x) => s + x.qty, 0));
+const find = id => PRODUCTS.find(p => p.id === id);
+const lines = () => getCart().filter(x => find(x.id));
+const subtotal = () => lines().reduce((s, x) => s + find(x.id).price * x.qty, 0);
+const delivery = s => !s || s >= 220000 ? 0 : 5000; // keep in step with the checkout function
+
+function walk(btn) {
+  const label = btn.textContent;
+  btn.classList.add('button-running');
+  setTimeout(() => {
+    btn.classList.remove('button-running'); btn.textContent = 'Added';
+    document.querySelectorAll('.bag-link').forEach(b => { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); });
+    setTimeout(() => btn.textContent = label, 900);
+  }, 2200);
+}
+
+function add(id, size, btn) {
+  if (btn.classList.contains('button-running') || btn.textContent === 'Added') return;
+  const c = getCart(), x = c.find(i => i.id === id && i.size === size);
+  if (x) x.qty = Math.min(x.qty + 1, 10); else c.push({ id, size, qty: 1 });
+  setCart(c);
+  walk(btn);
+}
+
+const card = p => `<article class="product-card"><div class="product-media"><a href="product.html?id=${p.id}"><div class="product-image"><img src="${esc(p.image)}" alt="${esc(p.name)}"><span class="product-tag">${esc(p.tag)}</span></div></a><button class="quick-add" data-add="${p.id}">Quick add +</button></div><div class="product-info"><div><h3><a href="product.html?id=${p.id}">${esc(p.name)}</a></h3><p>${esc(p.type)}</p></div><span class="price">${money(p.price)}</span></div></article>`;
+const render = (sel, items) => { const el = $(sel); if (el) el.innerHTML = items.map(card).join('') || '<p>No shoes match. Change a filter.</p>'; };
+
+function typeHero() {
+  const lines = [...document.querySelectorAll('.typed-line')], caret = $('.typing-caret');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { lines.forEach(e => e.textContent = e.dataset.text); caret?.remove(); return; }
+  let l = 0, c = 0;
+  (function tick() {
+    const el = lines[l];
+    if (!el) return caret?.remove();
+    el.textContent = el.dataset.text.slice(0, ++c);
+    if (caret) el.after(caret);
+    if (c >= el.dataset.text.length) { l++; c = 0; }
+    setTimeout(tick, c ? 110 : 350);
+  })();
+}
+
+function home() {
+  render('#newDrops', PRODUCTS.slice(0, 4));
+  render('#bestSellers', PRODUCTS.slice(4, 8));
+  typeHero();
+  $('#newsletter').onsubmit = async e => {
+    e.preventDefault();
+    const form = e.target, b = form.querySelector('button');
+    try { await api('subscribe', { email: form.email.value }); b.textContent = 'YOU ARE ON THE LIST'; form.reset(); }
+    catch (err) { b.textContent = 'TRY AGAIN'; }
+  };
+}
+
+function shop() {
+  const cat = $('#categoryFilter'), price = $('#priceFilter'), sort = $('#sortFilter');
+  cat.value = params.get('category') || 'All';
+  const apply = () => {
+    const test = { low: p => p.price < 150000, mid: p => p.price >= 150000 && p.price <= 220000, high: p => p.price > 220000 }[price.value];
+    const list = PRODUCTS.filter(p => (cat.value === 'All' || p.category === cat.value) && (!test || test(p)));
+    if (sort.value === 'low') list.sort((a, b) => a.price - b.price);
+    if (sort.value === 'high') list.sort((a, b) => b.price - a.price);
+    if (sort.value === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
+    render('#shopGrid', list);
+    $('#resultCount').textContent = `${list.length} pairs`;
+  };
+  [cat, price, sort].forEach(e => e.onchange = apply);
+  apply();
+}
+
+function product() {
+  const p = find(params.get('id')) || PRODUCTS[0];
+  let size = '9';
+  Object.assign($('#detailImage'), { src: p.image, alt: p.name });
+  $('#detailName').textContent = p.name;
+  $('#detailType').textContent = p.type;
+  $('#detailPrice').textContent = money(p.price);
+  $('#detailDescription').textContent = p.description;
+  document.querySelectorAll('.size-btn').forEach(b => b.onclick = () => {
+    document.querySelector('.size-btn.selected')?.classList.remove('selected');
+    b.classList.add('selected'); size = b.textContent;
+  });
+  $('#addDetail').onclick = e => add(p.id, size, e.currentTarget);
+  render('#relatedGrid', PRODUCTS.filter(x => x.id !== p.id).slice(0, 4));
+}
+
+function cart() {
+  const c = lines();
+  $('#cartItems').innerHTML = c.map((x, i) => { const p = find(x.id); return `<div class="cart-row"><img src="${esc(p.image)}" alt=""><div><h3>${esc(p.name)}</h3><p>Size: ${esc(x.size)}</p><div class="qty"><button data-i="${i}" data-d="-1">−</button><span>${x.qty}</span><button data-i="${i}" data-d="1">+</button><button class="remove" data-i="${i}" data-d="-99">Remove</button></div></div><b class="price">${money(p.price * x.qty)}</b></div>`; }).join('') || '<div class="empty">Your bag is empty.<br><br><a class="btn-dark" href="shop.html">SHOP SHOES</a></div>';
+  $('#subtotal').textContent = money(subtotal());
+  $('#cartTotal').textContent = money(subtotal());
+}
+
+async function api(path, body) {
+  if (window.previewApi) return window.previewApi(path, body);
+  const res = await fetch('/api/' + path, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error);
+  return data;
+}
+
+async function checkout() {
+  const btn = $('#placeOrder'), msg = $('#checkoutMsg'), ref = params.get('reference');
+  const s = subtotal();
+  $('#checkoutItems').innerHTML = lines().map(x => `<div class="sum-line"><span>${esc(find(x.id).name)} (${esc(x.size)}) × ${x.qty}</span><b>${money(find(x.id).price * x.qty)}</b></div>`).join('') + `<div class="sum-line"><span>Delivery</span><b>${money(delivery(s))}</b></div>`;
+  $('#checkoutTotal').textContent = money(s + delivery(s));
+  if (ref) { // back from Paystack
+    btn.hidden = true; msg.textContent = 'Confirming your payment…';
+    try {
+      const { paid } = await api('verify?reference=' + encodeURIComponent(ref));
+      if (paid) { setCart([]); $('#checkoutItems').innerHTML = ''; $('#checkoutTotal').textContent = money(0); }
+      msg.textContent = paid ? `Payment received. Order reference: ${ref}` : 'Payment not completed. Your bag is still saved.';
+    } catch (e) { msg.textContent = e.message; }
+    return;
+  }
+  $('#checkoutForm').onsubmit = async e => {
+    e.preventDefault();
+    if (!lines().length) return (msg.textContent = 'Your bag is empty.');
+    btn.disabled = true; msg.textContent = 'Opening Paystack…';
+    try {
+      const data = await api('orders', { customer: Object.fromEntries(new FormData(e.target)), items: lines() });
+      location.href = data.url;
+    } catch (err) { msg.textContent = err.message; btn.disabled = false; }
+  };
+}
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'), q = e.target.closest('[data-d]');
+  if (a) add(a.dataset.add, '9', a);
+  if (q) { const c = lines(), i = +q.dataset.i; c[i].qty = Math.min(c[i].qty + +q.dataset.d, 10); if (c[i].qty < 1) c.splice(i, 1); setCart(c); cart(); }
+});
+async function start(page = document.body.dataset.page, query = location.search) {
+  params = new URLSearchParams(query);
+  $('.menu-toggle').onclick = () => $('.nav').classList.toggle('open');
+  if (!PRODUCTS.length) PRODUCTS = await api('products');
+  bag();
+  ({ home, shop, product, cart, checkout })[page]();
+}
+if (!window.previewApi) {
+  start();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+}
+
+// Any photo that fails to load gets a drawn sneaker, never a broken box
+const FALLBACK = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' fill='#eeede7'/><path d='M8 19l7-2 4 6 6-2 7 6 6 2c2 1 2 3 2 4H8z' fill='#d9f04a' stroke='#171817' stroke-width='1.5'/><path d='M8 33h32c0 3-2 4-4 4H10c-2 0-2-2-2-4z' fill='white' stroke='#171817' stroke-width='1.5'/></svg>");
+function fixImage(img) { if (img.src !== FALLBACK) { img.removeAttribute('srcset'); img.src = FALLBACK; } }
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') fixImage(e.target); }, true);
+addEventListener('load', () => document.querySelectorAll('img[src]').forEach(i => { if (i.complete && !i.naturalWidth) fixImage(i); }));
+
+function show() {
+  const [name, query] = (location.hash.slice(1) || 'home').split('?');
+  const page = PAGES[name] ? name : 'home';
+  document.body.dataset.page = page; document.body.innerHTML = PAGES[page]; scrollTo(0, 0);
+  start(page, query || '');
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href*=".html"]'); if (!a) return;
+  e.preventDefault();
+  const [file, q] = a.getAttribute('href').split('?');
+  location.hash = file.replace('.html', '').replace('index', 'home') + (q ? '?' + q : '');
+});
+addEventListener('hashchange', () => location.hash === '#preview' ? document.querySelector('#checkoutMsg').textContent = 'Preview only: the real app opens Paystack here.' : show());
+show();
+</script>
